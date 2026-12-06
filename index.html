@@ -310,6 +310,9 @@ html body{background:linear-gradient(180deg,#fff 0%,#fff3ef 55%,#ffe8ee 100%) fi
 header{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='96'><g fill='white' fill-opacity='.2'><path d='M20 14l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z'/><circle cx='120' cy='20' r='6'/><circle cx='80' cy='66' r='4'/><path d='M142 58l2 5 5 1-4 4 1 5-4-3-4 3 1-5-4-4 5-1z'/><rect x='52' y='18' width='8' height='8' rx='2' transform='rotate(25 56 22)'/></g></svg>") 0 0/170px 96px,linear-gradient(135deg,#d90f23,#ff3b3b 50%,#ff8a3d)!important}
 .gm-add{display:flex;margin:6px auto 16px;width:78%;font-size:22px;background:linear-gradient(135deg,#e11d2e,#ff5a5f)!important;box-shadow:0 8px 20px rgba(225,29,46,.4)}
 .backdrop{z-index:55!important}
+.seg.v3 button{font-size:14px;padding-inline:6px}
+.att-banner{background:#e8f8ef;border:2px dashed #34d399;border-radius:16px;padding:10px 12px;margin:0 0 12px;font-weight:700;text-align:center;color:#0b5d3b;line-height:1.7}
+.grid:not(.groups) .stu.st-p{background:#e8f8ef}.grid:not(.groups) .stu.st-a{background:#ffecec}.grid:not(.groups) .stu.st-l{background:#fff6dd}
 nav.tabs button{color:#8b90a7}
 nav.tabs button[aria-current="page"]{background:#f3edff!important;color:#7c3aed!important;box-shadow:none!important}
 .class-pick{background:#fff!important;color:#c2182b!important}
@@ -629,9 +632,10 @@ function renderRate() {
     <div>🏆 ${gv ? 'المجموعة المتصدرة' : 'الأكثر تميزاً'}: ${gv ? (leadG ? esc(leadG.g.name) : '—') : (leader ? esc(leader.s.name) : '—')}</div>
     ${ac ? `<div>✅ الحضور: <span class="num">${present}/${c.students.length}</span></div>` : ''}</div>`;
 
-  const viewSeg = `<div class="seg" role="group" aria-label="العرض">
-    <button data-act="view" data-id="students" aria-pressed="${!gv}">👧 الطلاب (${c.students.length})</button>
-    <button data-act="view" data-id="groups" aria-pressed="${gv}">👥 المجموعات (${c.groups.length})</button></div>`;
+  const viewSeg = `<div class="seg v3" role="group" aria-label="العرض">
+    <button data-act="view" data-id="students" aria-pressed="${!gv && !ui.attMode}">👧 الطلاب (${c.students.length})</button>
+    <button data-act="view" data-id="groups" aria-pressed="${gv && !ui.attMode}">👥 المجموعات (${c.groups.length})</button>
+    <button data-act="attMode" aria-pressed="${!!ui.attMode}">✅ الحضور</button></div>`;
   const unmarked = ac && c.students.some(s => !todayStatus(c, s.id));
   const acts = `<div class="actions">${unmarked && !gv ? `<button class="btn mint big" data-act="allPresent">✅ الكل حاضر</button>` : ''}</div>`;
 
@@ -658,15 +662,17 @@ function renderRate() {
       <p class="hint" style="margin-top:12px">اضغطي على المجموعة لتقييمها، والنقطة تُضاف لكل أعضائها الحاضرين. النقاط ${periodWord(state.period)}.</p>`;
   }
 
-  const qc = pointCriteria()[0];
+  const qc = ui.attMode ? null : pointCriteria()[0];
+  const cnt = { p: 0, a: 0, l: 0 }; c.students.forEach(s => { const t = todayStatus(c, s.id); if (t) cnt[t]++; });
+  const attBanner = ui.attMode ? `<div class="att-banner">✅ وضع تسجيل الحضور: اضغطي على الطالب مرة = حاضر، مرتين = غائب، ثلاث = متأخر<br><b>حاضر ${cnt.p} · غائب ${cnt.a} · متأخر ${cnt.l}</b></div>` : '';
   const cards = c.students.map(s => {
     const status = todayStatus(c, s.id); const v = byId[s.id].total;
-    const sb = status === 'a' || status === 'l' ? `<span class="st-badge ${status}">${ATT[status]}</span>` : '';
+    const sb = status && (ui.attMode || status === 'a' || status === 'l') ? `<span class="st-badge ${status}">${ATT[status]}</span>` : (ui.attMode ? '<span class="st-badge n">اضغطي</span>' : '');
     return `<div class="stu ${status ? 'st-' + status : ''}" role="button" tabindex="0" data-act="stu" data-id="${s.id}">${sb}
       <div class="stu-top">${avatar(s, 56)}<span class="name">${esc(s.name)}</span></div>
       <div class="stu-bot"><span class="score num ${v < 0 ? 'neg' : ''}">${v} ⭐</span>${qc ? `<button class="qb" data-act="pt" data-id="${s.id}" data-c="${qc.id}" data-d="-1" aria-label="خصم">−</button><button class="qb" data-act="pt" data-id="${s.id}" data-c="${qc.id}" data-d="1" aria-label="إضافة">+</button>` : ''}</div></div>`;
   }).join('') + `<button class="stu add" data-act="addStudents"><span class="plus">＋</span>إضافة طلاب</button>`;
-  return hero + viewSeg + acts + `<div class="grid">${cards}</div>
+  return hero + viewSeg + acts + attBanner + `<div class="grid">${cards}</div>
     <p class="hint" style="margin-top:12px">اضغطي على الطالب لتقييمه. النجوم ${periodWord(state.period)}، والمعايير تُضبط من الإعدادات.</p>`;
 }
 
@@ -798,7 +804,7 @@ function podium(items, title) {
 
 const SET_MENU = [['classes', 'إدارة الصفوف', 'الأقسام والصفوف', '📅', '#dbeafe'], ['students', 'قائمة الطلاب', 'إضافة وتعديل الطلاب والمجموعات', '👥', '#dbeafe'],
   ['criteria', 'معايير التقييم', 'إضافة وتعديل المعايير وفترة التقييم', '⭐', '#fff3c4'], ['backup', 'النسخ الاحتياطي', 'تصدير / استيراد البيانات', '☁️', '#dbeafe'],
-  ['lang', 'اللغة العربية', 'لغة التطبيق', '🌐', '#dbeafe'], ['about', 'حول التطبيق', 'معلومات عن التطبيق', 'ℹ️', '#dbeafe']];
+];
 const SET_PARTS = { classes: [4], students: [2, 3], criteria: [1, 0], backup: [5, 6] };
 function renderSettings() {
   if (!ui.sset) return '<h2 class="set-title display">الإعدادات ⚙️</h2>' + SET_MENU.map(m => `<button class="set-row" data-act="setOpen" data-id="${m[0]}"><span class="set-ic" style="background:${m[4]}">${m[3]}</span><span class="t"><b>${m[1]}</b><small>${m[2]}</small></span><span class="chev">‹</span></button>`).join('');
@@ -943,13 +949,10 @@ function renderSettingsFull() {
       ${state.classes.length > 1 ? `<button class="icon-btn" data-act="deleteClass" data-id="${k.id}" aria-label="حذف الصف">🗑️</button>` : ''}</div>`).join('');
 
   return `
-  <div class="card"><h2>🗓️ فترة التقييم</h2>
-    <p class="hint">تُجمع النقاط حسب الفترة التي تختارينها، ويمكنك دائماً عرض أي فترة من صفحة النتائج.</p>
-    <div class="seg" role="group">${Object.entries(PERIODS).map(([k, v]) =>
-      `<button data-act="setPeriod" data-id="${k}" aria-pressed="${state.period === k}">${v}</button>`).join('')}</div>
-    ${state.period === 'week' ? `<label class="field" for="weekStart">بداية الأسبوع</label>
-      <select class="input" id="weekStart" data-change="weekStart">${[0, 6, 1].map(d =>
-        `<option value="${d}" ${state.weekStart === d ? 'selected' : ''}>${DAYS[d]}</option>`).join('')}</select>` : ''}
+  <div class="card"><h2>📅 بداية الأسبوع</h2>
+    <p class="hint">اختاري اليوم الذي يبدأ منه الأسبوع عند جمع النقاط.</p>
+    <select class="input" id="weekStart" data-change="weekStart" aria-label="بداية الأسبوع">${[0, 6, 1].map(d =>
+      `<option value="${d}" ${state.weekStart === d ? 'selected' : ''}>${DAYS[d]}</option>`).join('')}</select>
   </div>
 
   <div class="card"><h2>✨ معايير التقييم</h2>
@@ -1452,7 +1455,8 @@ function resizeImageMax(file, M = 640) {
 
 const actions = {
   tab: el => { ui.tab = el.dataset.tab; ui.picked = null; if (ui.tab === 'results') { ui.period = state.period; ui.offset = 0; } render(true); scrollTo(0, 0); },
-  view: el => { ui.view = el.dataset.id; render(true); },
+  view: el => { ui.view = el.dataset.id; ui.attMode = false; render(true); },
+  attMode: () => { ui.attMode = !ui.attMode; if (ui.attMode) ui.view = 'students'; render(); },
   rview: el => { ui.rview = el.dataset.id; render(); },
   grp: el => openSheet(groupSheet(el.dataset.id)),
   gpt: el => { if (+el.dataset.d > 0) cheer(el); groupPoint(el.dataset.id, el.dataset.c, +el.dataset.d); },
@@ -1482,7 +1486,11 @@ const actions = {
     if (!n || n < 1) return; makeGroups(Math.min(n, 12)); save(); ui.view = 'groups'; render(); toast(`أُنشئت ${Math.min(n, 12)} مجموعات`);
   },
   shuffleGroups: () => { if (!confirm('إعادة توزيع كل الطلاب على المجموعات عشوائياً؟')) return; distribute(); save(); render(); toast('وُزّع الطلاب'); },
-  stu: el => openSheet(studentSheet(el.dataset.id)),
+  stu: el => {
+    if (!ui.attMode) return openSheet(studentSheet(el.dataset.id));
+    const order = [null, 'p', 'a', 'l'], cur = todayStatus(cls(), el.dataset.id) || null;
+    setAttendance(el.dataset.id, order[(order.indexOf(cur) + 1) % 4]); render();
+  },
   allPresent: () => {
     const c = cls(); let n = 0;
     c.students.forEach(s => { if (!todayStatus(c, s.id)) { setAttendance(s.id, 'p'); n++; } });
