@@ -304,6 +304,44 @@ nav.tabs button[aria-current="page"]{background:var(--grad);color:#fff;box-shado
 .gm-item{display:flex;gap:10px;align-items:center;padding:10px}
 .gm-item img{width:64px;height:64px;object-fit:cover;border-radius:12px}
 .gm-item>div{flex:1;min-width:0;word-break:break-word}
+@media screen{
+:root{--bg:#fff6f3;--brand:#e11d2e}
+html body{background:linear-gradient(180deg,#fff 0%,#fff3ef 55%,#ffe8ee 100%) fixed!important}
+header{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='96'><g fill='white' fill-opacity='.2'><path d='M20 14l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z'/><circle cx='120' cy='20' r='6'/><circle cx='80' cy='66' r='4'/><path d='M142 58l2 5 5 1-4 4 1 5-4-3-4 3 1-5-4-4 5-1z'/><rect x='52' y='18' width='8' height='8' rx='2' transform='rotate(25 56 22)'/></g></svg>") 0 0/170px 96px,linear-gradient(135deg,#d90f23,#ff3b3b 50%,#ff8a3d)!important}
+.gm-add{display:flex;margin:6px auto 16px;width:78%;font-size:22px;background:linear-gradient(135deg,#e11d2e,#ff5a5f)!important;box-shadow:0 8px 20px rgba(225,29,46,.4)}
+.backdrop{z-index:55!important}
+nav.tabs button{color:#8b90a7}
+nav.tabs button[aria-current="page"]{background:#f3edff!important;color:#7c3aed!important;box-shadow:none!important}
+.class-pick{background:#fff!important;color:#c2182b!important}
+.hero3{background:linear-gradient(135deg,#ff6b6b,#ff9a4d 55%,#ffc83d)!important;overflow:hidden}
+.hero3{padding-left:100px!important;padding-right:84px!important;min-height:132px}
+.hero-art{position:absolute;left:8px;bottom:6px;width:92px;height:92px;animation:bob 3.2s ease-in-out infinite}
+.hero-art2{position:absolute;right:6px;top:4px;width:80px;height:80px;animation:bob 4s ease-in-out infinite reverse}
+@keyframes bob{50%{transform:translateY(-6px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.hero-art,.hero-art2{animation:none}}
+.grid:not(.groups) .stu:nth-child(4n+1){background:linear-gradient(#fff,#fff1ec)}.grid:not(.groups) .stu:nth-child(4n+2){background:linear-gradient(#fff,#ecfbf3)}
+.grid:not(.groups) .stu:nth-child(4n+3){background:linear-gradient(#fff,#f1ecff)}.grid:not(.groups) .stu:nth-child(4n){background:linear-gradient(#fff,#eaf5ff)}
+[data-act="allPresent"]{background:linear-gradient(135deg,#34d399,#10b981)!important;box-shadow:0 6px 0 #0a8f68!important}
+
+.stu{align-items:stretch!important;text-align:start!important;gap:10px!important}
+.stu-top{display:flex;align-items:center;gap:10px}.stu-top .name{flex:1;text-align:start}
+.stu-bot{display:flex;align-items:center;gap:8px}.stu-bot .score{margin-inline-end:auto}
+.qb{width:36px;height:36px;border-radius:12px;background:#f1f3f8;border:1px solid #e1e5ee;font-size:20px;font-weight:800;color:#475069}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,#8b5cf6,#6d3ff0)!important;color:#fff!important}
+.podium .step.r2{background:linear-gradient(#cfe8ff,#9fd0ff)!important;color:#134e8a!important}
+.podium .step.r3{background:linear-gradient(#ffd9c2,#ffb48a)!important;color:#7a3410!important}
+.res-sec h2{background:#efe9ff;border-radius:14px;padding:8px 12px;text-align:center;font-size:17px}
+.res-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 10px;margin-top:8px;box-shadow:var(--shadow)}
+.res-row .t{flex:1;font-weight:800}.pill{background:#ffe08a;border-radius:999px;padding:2px 12px;font-weight:800}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:8px;margin-top:10px;font-weight:700}
+.bar{height:10px;background:#ece9f7;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#5b8cff);border-radius:99px}
+.row.no-print .btn{flex:1}.row.no-print .btn:first-child{background:linear-gradient(135deg,#8b5cf6,#6d3ff0);color:#fff}
+.set-title{font-size:26px;margin:6px 4px 12px}
+.set-row{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:12px 14px;margin-bottom:10px;text-align:start}
+.set-ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.set-row .t{flex:1}.set-row b{font-size:17px}.set-row small{display:block;color:var(--muted)}.chev{font-size:28px;color:#6d3ff0}
+.gm-card{padding:8px 8px 12px}.gm-img{aspect-ratio:1.25;font-size:56px}.gm-card b{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -313,10 +351,10 @@ nav.tabs button[aria-current="page"]{background:var(--grad);color:#fff;box-shado
 </header>
 <main id="main"></main>
 <nav class="tabs" aria-label="التنقل">
-  <button data-act="tab" data-tab="rate"><span class="ic">🏠</span>الرئيسية</button>
-  <button data-act="tab" data-tab="games"><span class="ic">🎮</span>الألعاب</button>
-  <button data-act="tab" data-tab="results"><span class="ic">📊</span>النتائج</button>
-  <button data-act="tab" data-tab="settings"><span class="ic">⚙️</span>الإعدادات</button>
+  <button data-act="tab" data-tab="rate"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>الرئيسية</button>
+  <button data-act="tab" data-tab="games"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/></svg></span>الألعاب</button>
+  <button data-act="tab" data-tab="results"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></span>النتائج</button>
+  <button data-act="tab" data-tab="settings"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>الإعدادات</button>
 </nav>
 <div id="wheelRoot"></div>
 <div id="scratchRoot"></div>
@@ -375,6 +413,11 @@ function normalize(d) {
   out.currentId = out.classes.some(c => c.id === d.currentId) ? d.currentId : out.classes[0].id;
   return out;
 }
+const HERO_ART = `<svg class="hero-art" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,8 75,42 112,46 84,70 93,106 60,88 27,106 36,70 8,46 45,42" fill="#ffd23f" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="50" cy="60" r="4.5" fill="#7a3b00"/><circle cx="70" cy="60" r="4.5" fill="#7a3b00"/><path d="M50 71q10 11 20 0" fill="none" stroke="#7a3b00" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="41" cy="69" r="5" fill="#ff8fa3" opacity=".7"/><circle cx="79" cy="69" r="5" fill="#ff8fa3" opacity=".7"/></svg>
+<svg class="hero-art2" viewBox="0 0 90 90" aria-hidden="true"><path d="M30 60v22M62 56v26" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/><ellipse cx="30" cy="36" rx="17" ry="21" fill="#7c5cff"/><ellipse cx="62" cy="32" rx="14" ry="18" fill="#38bdf8"/>
+<ellipse cx="24" cy="28" rx="4" ry="7" fill="#fff" opacity=".45"/><rect x="72" y="62" width="7" height="7" rx="2" fill="#fff" transform="rotate(20 75 65)"/><circle cx="8" cy="16" r="4" fill="#fff"/><path d="M80 10l2 5 5 1-4 4 1 5-4-3-4 3 1-5-4-4 5-1z" fill="#fff"/></svg>`;
 function normGames(x) {
   const items = x && Array.isArray(x.items) ? x.items.slice(0, 100).map(i => ({
     id: String((i && i.id) || uid()), q: String((i && i.q) || '').slice(0, 300), a: String((i && i.a) || '').slice(0, 200),
@@ -568,8 +611,7 @@ function renderRate() {
     return `<div class="hero-card" style="text-align:center;padding:26px 16px"><div style="font-size:60px">👩‍🏫</div>
       <h2 class="display" style="margin:6px 0">أهلاً بكِ في التميز!</h2>
       <p style="margin:0 0 14px;font-weight:700">ابدئي بإضافة طلاب ${esc(c.name)}، ثم صورة كل طالب إن رغبتِ.</p>
-      <button class="btn big" data-act="addStudents">➕ إضافة طلاب</button>
-       <button class="btn soft big" data-act="openScratch" style="margin-top:10px">🎟️ اكشط واربح</button></div>`;
+      <button class="btn big" data-act="addStudents">➕ إضافة طلاب</button></div>`;
   }
   const gv = ui.view === 'groups';
   const { a, b } = range(state.period, 0);
@@ -583,7 +625,7 @@ function renderRate() {
   const leader = rankStats(st).find(x => x.total > 0);
   const leadG = c.groups.length ? groupStats(c, a, b).find(x => x.total > 0) : null;
   const present = c.students.filter(s => ['p', 'l'].includes(todayStatus(c, s.id))).length;
-  const hero = `<div class="hero-card hero3"><div>⭐ نجوم اليوم: <span class="num">${starsToday}</span></div>
+  const hero = `<div class="hero-card hero3">${HERO_ART}<div>⭐ نجوم اليوم: <span class="num">${starsToday}</span></div>
     <div>🏆 ${gv ? 'المجموعة المتصدرة' : 'الأكثر تميزاً'}: ${gv ? (leadG ? esc(leadG.g.name) : '—') : (leader ? esc(leader.s.name) : '—')}</div>
     ${ac ? `<div>✅ الحضور: <span class="num">${present}/${c.students.length}</span></div>` : ''}</div>`;
 
@@ -616,11 +658,13 @@ function renderRate() {
       <p class="hint" style="margin-top:12px">اضغطي على المجموعة لتقييمها، والنقطة تُضاف لكل أعضائها الحاضرين. النقاط ${periodWord(state.period)}.</p>`;
   }
 
+  const qc = pointCriteria()[0];
   const cards = c.students.map(s => {
     const status = todayStatus(c, s.id); const v = byId[s.id].total;
     const sb = status === 'a' || status === 'l' ? `<span class="st-badge ${status}">${ATT[status]}</span>` : '';
     return `<div class="stu ${status ? 'st-' + status : ''}" role="button" tabindex="0" data-act="stu" data-id="${s.id}">${sb}
-      ${avatar(s, 72)}<span class="name">${esc(s.name)}</span><span class="score num ${v < 0 ? 'neg' : ''}">⭐ ${v}</span></div>`;
+      <div class="stu-top">${avatar(s, 56)}<span class="name">${esc(s.name)}</span></div>
+      <div class="stu-bot"><span class="score num ${v < 0 ? 'neg' : ''}">${v} ⭐</span>${qc ? `<button class="qb" data-act="pt" data-id="${s.id}" data-c="${qc.id}" data-d="-1" aria-label="خصم">−</button><button class="qb" data-act="pt" data-id="${s.id}" data-c="${qc.id}" data-d="1" aria-label="إضافة">+</button>` : ''}</div></div>`;
   }).join('') + `<button class="stu add" data-act="addStudents"><span class="plus">＋</span>إضافة طلاب</button>`;
   return hero + viewSeg + acts + `<div class="grid">${cards}</div>
     <p class="hint" style="margin-top:12px">اضغطي على الطالب لتقييمه. النجوم ${periodWord(state.period)}، والمعايير تُضبط من الإعدادات.</p>`;
@@ -752,6 +796,18 @@ function podium(items, title) {
     }).join('')}</div></div>`;
 }
 
+const SET_MENU = [['classes', 'إدارة الصفوف', 'الأقسام والصفوف', '📅', '#dbeafe'], ['students', 'قائمة الطلاب', 'إضافة وتعديل الطلاب والمجموعات', '👥', '#dbeafe'],
+  ['criteria', 'معايير التقييم', 'إضافة وتعديل المعايير وفترة التقييم', '⭐', '#fff3c4'], ['backup', 'النسخ الاحتياطي', 'تصدير / استيراد البيانات', '☁️', '#dbeafe'],
+  ['lang', 'اللغة العربية', 'لغة التطبيق', '🌐', '#dbeafe'], ['about', 'حول التطبيق', 'معلومات عن التطبيق', 'ℹ️', '#dbeafe']];
+const SET_PARTS = { classes: [4], students: [2, 3], criteria: [1, 0], backup: [5, 6] };
+function renderSettings() {
+  if (!ui.sset) return '<h2 class="set-title display">الإعدادات ⚙️</h2>' + SET_MENU.map(m => `<button class="set-row" data-act="setOpen" data-id="${m[0]}"><span class="set-ic" style="background:${m[4]}">${m[3]}</span><span class="t"><b>${m[1]}</b><small>${m[2]}</small></span><span class="chev">‹</span></button>`).join('');
+  const m = SET_MENU.find(x => x[0] === ui.sset) || SET_MENU[0]; let body;
+  if (SET_PARTS[m[0]]) { const parts = renderSettingsFull().split(/\n\s*\n/); body = SET_PARTS[m[0]].map(i => parts[i]).join(''); }
+  else body = m[0] === 'lang' ? '<div class="card"><h2>🌐 اللغة العربية</h2><p class="hint">التطبيق بالعربية، واتجاه الواجهة من اليمين إلى اليسار.</p></div>'
+    : '<div class="card"><h2>ℹ️ حول التطبيق</h2><p class="hint">«التميز» لتقييم الطلاب وإدارة الحصة. يعمل بدون إنترنت، وتُحفظ بياناتك على هذا الجهاز.</p></div>';
+  return `<button class="btn ghost no-print" data-act="setBack">› رجوع</button><h2 class="set-title display">${m[3]} ${m[1]}</h2>` + body;
+}
 function renderResults() {
   const c = cls();
   const seg = `<div class="seg no-print" role="group" aria-label="فترة التقييم">${Object.entries(PERIODS).map(([k, v]) =>
@@ -800,7 +856,12 @@ function renderResults() {
     ${ac ? `<td class="num">${x.att.a || x.att.l ? `<span class="neg">${x.att.a}</span> / ${x.att.l}` : (x.att.p ? '✓' : '–')}</td>` : ''}
     <td class="tot num ${x.total < 0 ? 'neg' : ''}">${x.total}</td></tr>`).join('');
 
-  return seg + rseg + nav + pod + `<div class="card"><h2>📋 ترتيب الطلاب</h2>
+  const gl2 = c.groups.length ? groupStats(c, a, b) : [];
+  const grpCard = gl2.length ? `<div class="card res-sec"><h2>🏆 ترتيب المجموعات</h2>${gl2.slice(0, 5).map(x => `<div class="res-row">${groupAvatar(x.g, 32)}<span class="t">${esc(x.g.name)}</span><span class="pill num">${x.total}</span></div>`).join('')}</div>` : '';
+  const sums = pcs.map(p => list.reduce((t, x) => t + Math.max(0, x.per[p.id] || 0), 0)), sumAll = sums.reduce((t, x) => t + x, 0) || 1;
+  const critCard = pcs.length ? `<div class="card res-sec"><h2>⭐ معايير التقييم</h2>${pcs.map((p, i) => { const pc = Math.round(sums[i] / sumAll * 100);
+    return `<div class="bar-row"><span>${p.icon} ${esc(p.name)}</span><span class="bar"><i style="width:${pc}%"></i></span><b class="num">${pc}%</b></div>`; }).join('')}</div>` : '';
+  return seg + rseg + nav + pod + grpCard + critCard + `<div class="card"><h2>📋 ترتيب الطلاب</h2>
       ${any ? '' : '<p class="hint">لا توجد تقييمات في هذه الفترة بعد.</p>'}
       <div class="tbl-wrap"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>
       <p class="hint no-print">اضغطي على اسم الطالب لعرض تفاصيل تقييمه.</p>
@@ -869,7 +930,7 @@ function resultsText() {
 /* =====================================================================
    شاشة الإعدادات
    ===================================================================== */
-function renderSettings() {
+function renderSettingsFull() {
   const c = cls();
   const students = c.students.map(s => `<div class="list-item">${avatar(s, 44)}<span class="t">${esc(s.name)}</span>
       <button class="icon-btn" data-act="editStudent" data-id="${s.id}" aria-label="تعديل ${esc(s.name)}">✏️</button></div>`).join('');
@@ -1255,7 +1316,7 @@ function drawScratch() {
     const r = sc.round;
     const left = scratchLeft();
     body = `<div class="sc-bar"><span id="scLeft">${left ? `المتبقي: <b class="num">${left}</b> من ${r.cards.length}` : '🎊 انتهت كل الجوائز'}</span><span class="sp"></span>
-        <button class="btn ghost" data-act="scEdit">✏️ الجوائز</button><button class="btn soft" data-act="scNew">🔄 لعبة جديدة</button></div>
+        <button class="btn ghost" data-act="scEdit">➕ الجوائز</button><button class="btn soft" data-act="scNew">🔄 لعبة جديدة</button></div>
       <div class="sc-grid">${r.cards.map((p, i) => {
         const d = r.done[i];
         return `<div class="sc-card${d ? ' done' : ''}" data-i="${i}" tabindex="0" role="group" aria-label="مستطيل ${i + 1}">
@@ -1342,15 +1403,29 @@ function scReveal(i) {
    ===================================================================== */
 let gmDraft = null;
 function renderGames() {
-  const card = (act, bg, ic, t, sub) => `<button class="gm-card" data-act="${act}"><span class="gm-img" style="background:${bg}">${ic}</span><b>${t}</b><small>${sub}</small></button>`;
+  const G = [['openScratch', '#ffd1dc,#ff9fb5', '🎟️', 'اكشط واربح'], ['openWheel', '#e4dcff,#b9a7ff', '🎡', 'عجلة المشاركة'], ['gmQuiz', '#d3ebff,#8ec9ff', '🔤', 'اختبار سريع'],
+    ['gmSoon', '#d6f5e3,#8fe0b0', '🃏', 'لعبة الذاكرة'], ['gmSoon', '#fff0c2,#ffd36b', '🧩', 'لعبة التركيب'], ['gmSoon', '#ffe0c2,#ffb27a', '🏆', 'سباق المعرفة']];
+  return `<div class="gm-grid">${G.map(g => `<button class="gm-card" data-act="${g[0]}"><span class="gm-img" style="background:linear-gradient(135deg,${g[1]})">${g[2]}</span><b>${g[3]}</b></button>`).join('')}</div>`;
+}
+function drawQuizHome() {
   const items = state.games.items;
-  return `<div class="gm-head"><h2 class="display">🎮 ألعاب المعلمات</h2><button class="btn gm-add" data-act="addGameItem">➕ إضافة</button></div>
-    <div class="gm-grid">${card('openScratch', '#ffe1e4', '🎟️', 'اكشط واربح', 'جوائز فورية')}${card('openWheel', '#e4dcff', '🎡', 'عجلة المشاركة', 'اختيار عشوائي')}
-      ${card('gmWarmup', '#d3ebff', '🚀', 'تمهيد الحصة', 'ألعاب بداية الدرس')}${card('gmInteractive', '#ece3ff', '✨', 'ألعاب تفاعلية', 'أسئلة وصور للمعلمة')}</div>
-    <div id="gmBank"><h3 style="margin:6px 4px 10px">📚 بنك الأسئلة والصور (${items.length})</h3>
+  $('#scratchRoot').innerHTML = `<div class="sc-wrap qz-home" role="dialog" aria-modal="true" aria-label="اختبار سريع"><div class="sc-top"><h2 class="display">🔤 اختبار سريع</h2>
+    <button class="x" data-act="closeScratch" aria-label="إغلاق" style="margin:0">✕</button></div>
+    <div class="sc-edit"><div class="row" style="margin-bottom:12px"><button class="btn gm-add" data-act="addGameItem" style="margin:0;width:auto;flex:1">➕ إضافة</button>
+    ${items.some(x => x.q.trim()) ? '<button class="btn good big" data-act="gmQStart" style="flex:1">▶ ابدأ</button>' : ''}</div>
     ${items.length ? items.map(i => `<div class="card gm-item">${i.img ? `<img src="${i.img}" alt="">` : ''}<div><b>${esc(i.q) || '🖼️ صورة'}</b>${i.a ? `<div class="hint">${esc(i.a)}</div>` : ''}</div>
       <button class="btn danger" data-act="delGameItem" data-id="${i.id}" aria-label="حذف">🗑</button></div>`).join('')
-      : '<div class="card empty"><div class="big">📝</div><p>لا توجد عناصر بعد. اضغطي «➕ إضافة» لإدخال أسئلة وصور.</p></div>'}</div>`;
+      : '<div class="card empty"><div class="big">📝</div><p>أضيفي أسئلة وصوراً لتبدأ الاختبار.</p></div>'}</div></div>`;
+}
+const qz = { list: [], i: 0, show: false };
+function drawQuiz() {
+  const it = qz.list[qz.i];
+  $('#scratchRoot').innerHTML = `<div class="sc-wrap" role="dialog" aria-modal="true" aria-label="اختبار سريع"><div class="sc-top"><h2 class="display">🔤 اختبار سريع</h2>
+    <button class="x" data-act="closeScratch" aria-label="إغلاق" style="margin:0">✕</button></div>
+    <div class="card sc-edit" style="text-align:center"><div class="hint">السؤال ${qz.i + 1} من ${qz.list.length}</div>
+    ${it.img ? `<img src="${it.img}" alt="" style="max-width:100%;max-height:40vh;border-radius:16px">` : ''}<h2 style="font-size:28px">${esc(it.q)}</h2>
+    ${qz.show ? `<div style="background:var(--good-soft);border-radius:16px;padding:12px;margin:10px 0"><b style="font-size:26px">${esc(it.a) || '—'}</b></div>` : ''}
+    <div class="row" style="justify-content:center"><button class="btn soft big" data-act="gmQShow">👁 إظهار الإجابة</button><button class="btn big" data-act="gmQNext">التالي ⏭</button></div></div></div>`;
 }
 function gmSync() { const q = $('#gmQ'), a = $('#gmA'); if (gmDraft && q) gmDraft.q = q.value; if (gmDraft && a) gmDraft.a = a.value; }
 function gameItemSheet() {
@@ -1442,11 +1517,20 @@ const actions = {
     if (it.length >= 100) return toast('الحد الأقصى ١٠٠ عنصر');
     it.push({ id: uid(), q: gmDraft.q.trim().slice(0, 300), a: gmDraft.a.trim().slice(0, 200), img: gmDraft.img });
     if (!save()) { it.pop(); return; }
-    closeSheet(); render(); toast('تمت الإضافة ✅');
+    closeSheet(); render(); if ($('#scratchRoot .qz-home')) drawQuizHome(); toast('تمت الإضافة ✅');
   },
-  delGameItem: el => { if (!confirm('حذف هذا العنصر؟')) return; state.games.items = state.games.items.filter(x => x.id !== el.dataset.id); save(); render(); },
-  gmWarmup: () => toast('ألعاب تمهيد الحصة قريباً ✨'),
-  gmInteractive: () => { const b = document.getElementById('gmBank'); if (b) b.scrollIntoView({ block: 'start' }); },
+  delGameItem: el => { if (!confirm('حذف هذا العنصر؟')) return; state.games.items = state.games.items.filter(x => x.id !== el.dataset.id); save(); render(); if ($('#scratchRoot .qz-home')) drawQuizHome(); },
+  setOpen: el => { ui.sset = el.dataset.id; render(); window.scrollTo(0, 0); },
+  setBack: () => { ui.sset = null; render(); window.scrollTo(0, 0); },
+  gmSoon: () => toast('هذه اللعبة قادمة قريباً ✨'),
+  gmQuiz: () => drawQuizHome(),
+  gmQStart: () => {
+    const l = state.games.items.filter(x => x.q.trim()); if (!l.length) return toast('أضيفي سؤالاً أولاً من زر ➕ إضافة');
+    for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+    qz.list = l; qz.i = 0; qz.show = false; drawQuiz();
+  },
+  gmQShow: () => { qz.show = true; drawQuiz(); },
+  gmQNext: () => { if (qz.i + 1 >= qz.list.length) { actions.closeScratch(); return toast('انتهت الأسئلة 🎉'); } qz.i++; qz.show = false; drawQuiz(); },
   openWheel: () => { wheel.rot = 0; wheel.winner = null; drawWheel(); },
   closeWheel: () => { if (wheel.spinning) return; $('#wheelRoot').innerHTML = ''; render(); },
   spin: () => spinWheel(),
